@@ -8,7 +8,7 @@ interface StructuredDataProps {
 }
 
 export function StructuredData({ lang, dict }: StructuredDataProps) {
-    const baseUrl = "https://hesam-hosseini.vercel.app"; // Replace with your actual domain
+    const baseUrl = "https://portfolio.hesamhosseini.online";
     const ogImageUrl = `/og?title=${encodeURIComponent(dict.hero.name)}&subtitle=${encodeURIComponent(dict.hero.title)}&lang=${lang}`;
 
     const personSchema = {

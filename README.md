@@ -9,7 +9,7 @@
 
 **Senior Frontend Developer | Building high-performance, scalable web applications**
 
-[🌐 Live Demo](https://hesam-hosseini-portfolio.vercel.app) • [💼 LinkedIn](https://linkedin.com/in/hesam-hosseini-dev) • [📧 Contact](mailto:hesamhosseini.dev@gmail.com)
+[🌐 Live Demo](https://portfolio.hesamhosseini.online) • [💼 LinkedIn](https://linkedin.com/in/hesam-hosseini-dev) • [📧 Contact](mailto:hesamhosseini.dev@gmail.com)
 
 </div>
 
@@ -38,7 +38,6 @@
 | **Animations** | Framer Motion |
 | **i18n** | next-intl |
 | **Form Handling** | React Hook Form, Zod |
-| **Deployment** | Vercel |
 
 ---
 
@@ -149,7 +148,7 @@ Translation files are located in `app/[lang]/dictionaries/`.
 |----------|------|
 | 📧 Email | [hesamhosseini.dev@gmail.com](mailto:hesamhosseini.dev@gmail.com) |
 | 💼 LinkedIn | [hesam-hosseini-dev](https://linkedin.com/in/hesam-hosseini-dev) |
-| 🌐 Portfolio | [hesam-hosseini-portfolio.vercel.app](https://hesam-hosseini-portfolio.vercel.app) |
+| 🌐 Portfolio | [portfolio.hesamhosseini.online](https://portfolio.hesamhosseini.online) |
 
 </div>
 

@@ -2,7 +2,7 @@ User-agent: *
 Allow: /
 
 # Sitemap
-Sitemap: https://hesam-hosseini.vercel.app/sitemap.xml
+Sitemap: https://portfolio.hesamhosseini.online/sitemap.xml
 
 # Crawl-delay for better server performance
 Crawl-delay: 1

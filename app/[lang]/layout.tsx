@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: Lan
     const dict = await getDictionary(lang);
     const title = dict.hero.name + " – " + dict.hero.title;
     const description = dict.about.content.substring(0, 160); // SEO-friendly length
-    const baseUrl = "https://hesam-hosseini.vercel.app"; // Replace with your actual domain
+    const baseUrl = "https://portfolio.hesamhosseini.online";
     const currentUrl = `${baseUrl}/${lang}`;
 
     // Enhanced keywords based on skills and expertise

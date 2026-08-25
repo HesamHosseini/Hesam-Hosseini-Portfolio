@@ -48,7 +48,6 @@ const technologies = [
     { name: "GraphQL", icon: "🚀", category: "tools", description: "Query language for APIs" },
     { name: "Git", icon: "🌿", category: "tools", description: "Distributed version control system" },
     { name: "Docker", icon: "🐳", category: "tools", description: "Container platform" },
-    { name: "Vercel", icon: "▲", category: "tools", description: "Deployment platform" },
     { name: "Bitbucket Pipelines", icon: "📦", category: "tools", description: "CI/CD platform" },
     { name: "ShadCN UI", icon: "✨", category: "tools", description: "Modern UI components for React" },
     { name: "Chakra UI", icon: "⚡", category: "tools", description: "Modular component library" },
