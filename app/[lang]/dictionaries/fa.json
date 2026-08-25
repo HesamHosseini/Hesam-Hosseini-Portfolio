@@ -18,8 +18,13 @@
     },
     "about": {
         "title": "درباره من",
-        "content": "من یک توسعه‌دهنده ارشد فرانت‌اند هستم که بیش از ۴ سال تجربه حرفه‌ای در ساخت برنامه‌های وب مدرن، مقیاس‌پذیر و با عملکرد بالا دارم. من در React، Next.js (App Router)، TypeScript و Tailwind CSS تخصص دارم، با تمرکز قوی بر پیاده‌سازی رابط کاربری پیکسل به پیکسل، همکاری بین تیمی و بهینه‌سازی تجربه کاربری. من به صورت تمام وقت در ویکارنو کار می‌کنم و همچنین پلتفرم‌های مالی کریپتو در Qaay می‌سازم. من عمیقاً به ارائه برنامه‌های وب سریع، قابل دسترس و چندزبانه علاقه‌مندم و به خاطر موارد زیر شناخته شده‌ام:",
-        "bullets": ["تحویل با سرعت بالا و کد تمیز", "ادغام عمیق طراحی در توسعه", "اجرای دقیق UI/UX", "ارتباط عالی در تیم‌های محصول"]
+        "content": "من یک توسعه‌دهنده ارشد فرانت‌اند هستم که بیش از ۴ سال تجربه حرفه‌ای در ساخت برنامه‌های وب مدرن، مقیاس‌پذیر و با عملکرد بالا دارم. من در React، Next.js (App Router)، TypeScript و Tailwind CSS تخصص دارم، با تمرکز قوی بر پیاده‌سازی رابط کاربری پیکسل به پیکسل، همکاری بین تیمی و بهینه‌سازی تجربه کاربری. من به صورت تمام وقت در ویکارنو کار می‌کنم و همچنین پلتفرم‌های مالی کریپتو در Qaay توسعه می‌دهم. من عمیقاً به ارائه برنامه‌های وب سریع، قابل دسترس و چندزبانه علاقه‌مندم و به خاطر موارد زیر شناخته شده‌ام:",
+        "bullets": [
+            "تحویل با سرعت بالا و کد تمیز",
+            "ادغام عمیق طراحی در توسعه",
+            "اجرای دقیق UI/UX",
+            "ارتباط عالی در تیم‌های محصول"
+        ]
     },
     "experience": {
         "title": "تجربه",
@@ -29,14 +34,14 @@
                 "location": "تورنتو، کانادا · دورکاری",
                 "title": "توسعه‌دهنده ارشد فرانت‌اند",
                 "duration": "اردیبهشت ۱۴۰۴ – اکنون",
-                "description": "داشبورد جامع مالی کریپتو با استفاده از Next.js 15 و TypeScript ساختم، شامل ماژول‌های مدیریت پورتفولیو، وام‌دهی، وام‌گیری، سواپ، واریز و برداشت؛ از App Router، SSR/ISR و middleware مسیر برای ارائه تجربه کاربری سریع و امن استفاده کردم. سیستم UI با قابلیت استفاده مجدد بالا با توکن‌های طراحی، سلکتورهای memoized، مجازی‌سازی لیست و هوک‌های سفارشی سازگار با Suspense طراحی و پیاده‌سازی کردم که رندرهای غیرضروری را ~۴۵٪ و تغییر چیدمان تجمعی (CLS) را ~۳۰٪ در کل پلتفرم کاهش داد. بین‌المللی‌سازی کامل (i18n) با پشتیبانی RTL برای انگلیسی و فارسی با استفاده از edge middleware و مسیریابی محلی پیاده‌سازی کردم. Payload CMS برای محتوا و پنل‌های مدیریتی در مسیرهای جداگانه ادغام کردم و جریان‌های احراز هویت را با تأیید OTP امن و مدیریت نشست قوی تقویت کردم."
+                "description": "داشبورد جامع مالی کریپتو با استفاده از Next.js 15 و TypeScript توسعه دادم، شامل ماژول‌های مدیریت پورتفولیو، وام‌دهی، وام‌گیری، سواپ، واریز و برداشت؛ از App Router، SSR/ISR و middleware مسیر برای ارائه تجربه کاربری سریع و امن استفاده کردم. سیستم UI با قابلیت استفاده مجدد بالا با توکن‌های طراحی، سلکتورهای memoized، مجازی‌سازی لیست و هوک‌های سفارشی سازگار با Suspense طراحی و پیاده‌سازی کردم که رندرهای غیرضروری را ~۴۵٪ و تغییر چیدمان تجمعی (CLS) را ~۳۰٪ در کل پلتفرم کاهش داد. بین‌المللی‌سازی کامل (i18n) با پشتیبانی RTL برای انگلیسی و فارسی با استفاده از edge middleware و مسیریابی محلی پیاده‌سازی کردم. Payload CMS برای محتوا و پنل‌های مدیریتی در مسیرهای جداگانه ادغام کردم و جریان‌های احراز هویت را با تأیید OTP امن و مدیریت نشست قوی تقویت کردم. یک پایپ‌لاین مدرن CI/CD با Docker و Bitbucket Pipelines به همراه لینت و تست خودکار راه‌اندازی کردم. با تیم‌های طراحی، بک‌اند و محصول همکاری کردم تا کامپوننت‌ها و قابلیت‌های رابط کاربری یکپارچه شوند، کیفیت کد را بالا نگه داشتم و مشکلات یکپارچه‌سازی را کاهش دادم."
             },
             {
                 "company": "ویکارنو",
                 "location": "تهران، ایران",
                 "title": "توسعه‌دهنده ارشد فرانت‌اند",
                 "duration": "اسفند ۱۴۰۳ – اکنون",
-                "description": "برنامه‌های وب با عملکرد بالا با استفاده از Next.js 15 توسعه دادم، با بهره‌گیری از SSR و CSR برای بهینه‌سازی تجربه کاربری که منجر به بهبود رضایت و تعامل کاربران شد. پشتیبانی چندزبانه با استفاده از next-intl ساختم و نگهداری کردم، امکان بومی‌سازی یکپارچه و افزایش دسترسی برای کاربران جهانی در چندین محصول را فراهم کردم. برنامه‌های مالی طراحی و استقرار دادم، از جمله ابزارهایی برای ردیابی تراکنش‌ها و مدیریت وام، گردش کار عملیاتی و قابلیت‌های خودخدمت کاربران را بهبود بخشیدم. کتابخانه کامپوننت ShadCN را سفارشی‌سازی و گسترش دادم، یک سیستم UI یکپارچه و قابل استفاده مجدد در پروژه‌ها تضمین کردم که زمان توسعه را بیش از ۱۰۰ ساعت کاهش داد. استراتژی‌های پیشرفته رندرینگ و کشینگ اعمال کردم برای افزایش مقیاس‌پذیری، منجر به کاهش زمان بارگذاری صفحه تا ۱.۵ ثانیه در مسیرهای کلیدی شد."
+                "description": "سرپرست فنی فرانت‌اند (Frontend Tech Lead) روی چندین محصول در ویکارنو در حوزه‌های هوش مصنوعی، SaaS و تجارت الکترونیک. هدایت VIGPT (vigpt.ai) را بر عهده داشتم؛ یک پلتفرم هوش مصنوعی دوزبانه (فارسی/انگلیسی) که چت مکالمه‌ای را با تولید تصویر و ویدیو از مدل‌های متعدد—GPT، Kling، Seedream، Flux Kontext، Veo و موارد دیگر—از طریق یک AI gateway یکپارچه ترکیب می‌کند؛ معماری و توسعه‌ی کامل آن را در یک مونوریپوی Next.js (وب، یک worker مبتنی بر BullMQ/Redis، و یک اپلیکیشن موبایل Expo + React Native) انجام دادم. احراز هویت با شماره موبایل و OTP و سیستم صورتحساب اشتراکی مبتنی بر دفترکل append-only را پیاده‌سازی کردم، و استریمینگ قابل ازسرگیری، اجرای کد پایتون در مرورگر، و فراخوانی ابزار هوش مصنوعی با تأیید کاربر را برای گردش‌کارهای عاملی (agentic) مهندسی کردم. همچنین VIRA Sign (virasign.com)، یک پلتفرم قرارداد دیجیتال و امضای الکترونیک با احراز هویت دو عاملی و یکپارچه‌سازی با سیستم‌های حسابداری و منابع انسانی، و DrErfanOrchid.com، یک پلتفرم تجارت الکترونیک چندزبانه با مدیریت چند انبار و چند موقعیتی، را توسعه دادم. بومی‌سازی کامل راست‌به‌چپ فارسی و یک سیستم طراحی سفارشی مبتنی بر ShadCN را در این محصولات پیاده‌سازی کردم و با استراتژی‌های پیشرفته رندرینگ و کشینگ، زمان بارگذاری مسیرهای کلیدی را تا ۱.۵ ثانیه کاهش دادم."
             },
             {
                 "company": "هوپاد ویژن",
@@ -57,13 +62,13 @@
                 "location": "اصفهان، ایران",
                 "title": "توسعه‌دهنده فرانت‌اند",
                 "duration": "آبان ۱۴۰۱ – خرداد ۱۴۰۳",
-                "description": "کد را بازسازی و تحلیل کردم، خوانایی و قابلیت نگهداری را بهبود بخشیدم، منجر به به‌روزرسانی‌ها و تغییرات آینده آسان‌تر شدم، بیش از ۱۵۰ ساعت صرفه‌جویی کردم. یک UI kit سفارشی با استفاده از SCSS توسعه و نگهداری کردم، قابلیت استفاده مجدد کامپوننت‌ها را افزایش دادم و زمان سفارشی‌سازی را حدود ۱۲۰ ساعت کاهش دادم. یک پروژه با Next.js 13 ساختم، بر روی شیوه‌های مدرن توسعه وب و بهینه‌سازی عملکرد تمرکز کردم. به محصولاتی کمک کردم که در حال حاضر توسط بیش از ۱۰۰،۰۰۰ کاربر استفاده می‌شود."
+                "description": "کد را بازسازی و تحلیل کردم، خوانایی و قابلیت نگهداری را بهبود بخشیدم، منجر به به‌روزرسانی‌ها و تغییرات آینده آسان‌تر شدم، بیش از ۱۵۰ ساعت صرفه‌جویی کردم. یک UI kit سفارشی با استفاده از SCSS توسعه و نگهداری کردم، قابلیت استفاده مجدد کامپوننت‌ها را افزایش دادم و زمان سفارشی‌سازی را حدود ۱۲۰ ساعت کاهش دادم. یک پروژه با Next.js 13 تحویل دادم، با تمرکز بر شیوه‌های مدرن توسعه وب و بهینه‌سازی عملکرد، که زمان بارگذاری صفحه را بیش از ۲ ثانیه کاهش داد. به محصولاتی کمک کردم که در حال حاضر توسط بیش از ۱۰۰،۰۰۰ کاربر استفاده می‌شود. عملکرد اپلیکیشن را بهینه کردم که بیش از ۵ ساعت زمان بارگذاری را کاهش داد و تعامل کاربران را افزایش داد."
             },
             {
                 "company": "مکتب شریف",
                 "location": "تهران، ایران",
                 "title": "دستیار آموزشی",
-                "duration": "مرداد ۱۴۰۱ – اکنون",
+                "duration": "مرداد ۱۴۰۱ – تیر ۱۴۰۴",
                 "description": "HTML و CSS برای ساخت و استایل‌دهی صفحات وب، و اصول و ویژگی‌های پیشرفته JavaScript (ES6, ES7) را به بیش از ۳۰۰ دانشجو آموزش دادم. اصول TypeScript را به دانشجویان آموزش دادم، توسعه کد محکم و type-safe را امکان‌پذیر کردم. دانشجویان را از طریق React.js راهنمایی کردم، شامل hooks، routing، custom hooks، HOC، و state management. در مورد کنترل نسخه با Git و GitHub آموزش دادم، شامل branching، merging، و pull requests."
             }
         ]
@@ -87,59 +92,425 @@
             "design": "طراحی و همکاری"
         },
         "data": [
-            { "skill": "JavaScript", "level": 90, "category": "languages" },
-            { "skill": "TypeScript", "level": 92, "category": "languages" },
-            { "skill": "React", "level": 95, "category": "languages" },
-            { "skill": "Next.js", "level": 93, "category": "languages" },
-            { "skill": "Node.js", "level": 70, "category": "languages" },
-            { "skill": "HTML", "level": 95, "category": "languages" },
-            { "skill": "CSS", "level": 95, "category": "languages" },
-            { "skill": "SCSS", "level": 85, "category": "languages" },
-            { "skill": "Bootstrap", "level": 75, "category": "languages" },
-            { "skill": "Tailwind CSS", "level": 90, "category": "languages" },
-            { "skill": "REST API", "level": 85, "category": "tools" },
-            { "skill": "Axios", "level": 80, "category": "tools" },
-            { "skill": "GSAP", "level": 75, "category": "tools" },
-            { "skill": "Framer Motion", "level": 88, "category": "tools" },
-            { "skill": "Three.js", "level": 60, "category": "tools" },
-            { "skill": "Lenis", "level": 65, "category": "tools" },
-            { "skill": "Webpack", "level": 80, "category": "tools" },
-            { "skill": "Git", "level": 90, "category": "tools" },
-            { "skill": "Cloudflare", "level": 70, "category": "tools" },
-            { "skill": "HubSpot", "level": 60, "category": "tools" },
-            { "skill": "GraphQL", "level": 75, "category": "tools" },
-            { "skill": "Gatsby", "level": 65, "category": "tools" },
-            { "skill": "Postman", "level": 80, "category": "tools" },
-            { "skill": "Docker", "level": 70, "category": "tools" },
-            { "skill": "Bitbucket Pipelines", "level": 75, "category": "tools" },
-            { "skill": "Payload CMS", "level": 70, "category": "tools" },
-            { "skill": "Jest", "level": 70, "category": "tools" },
-            { "skill": "React Testing Library", "level": 70, "category": "tools" },
-            { "skill": "next-intl", "level": 85, "category": "tools" },
-            { "skill": "Highcharts", "level": 80, "category": "tools" },
-            { "skill": "Figma", "level": 85, "category": "design" },
-            { "skill": "رابط کاربری پیکسل به پیکسل", "level": 95, "category": "design" },
-            { "skill": "طراحی واکنش‌گرا", "level": 90, "category": "design" },
-            { "skill": "بهینه‌سازی UX", "level": 88, "category": "design" },
-            { "skill": "همکاری بین تیمی", "level": 90, "category": "design" }
-        ]
+            {
+                "id": "javascript",
+                "skill": "JavaScript",
+                "level": 90,
+                "category": "languages",
+                "icon": "JS",
+                "description": "زبان پویا و مبتنی بر پروتوتایپ وب"
+            },
+            {
+                "id": "typescript",
+                "skill": "TypeScript",
+                "level": 92,
+                "category": "languages",
+                "icon": "TS",
+                "description": "ابرمجموعه‌ی تایپ‌دار جاوااسکریپت"
+            },
+            {
+                "id": "react",
+                "skill": "React",
+                "level": 95,
+                "category": "languages",
+                "icon": "⚛️",
+                "description": "کتابخانه‌ی رابط کاربری مبتنی بر کامپوننت"
+            },
+            {
+                "id": "nextjs",
+                "skill": "Next.js",
+                "level": 93,
+                "category": "languages",
+                "icon": "▲",
+                "description": "فریم‌ورک فول‌استک React"
+            },
+            {
+                "id": "nodejs",
+                "skill": "Node.js",
+                "level": 70,
+                "category": "languages",
+                "icon": "🟢",
+                "description": "محیط اجرای جاوااسکریپت خارج از مرورگر"
+            },
+            {
+                "id": "html",
+                "skill": "HTML",
+                "level": 95,
+                "category": "languages",
+                "icon": "🌐",
+                "description": "نشانه‌گذاری معنایی وب"
+            },
+            {
+                "id": "css",
+                "skill": "CSS",
+                "level": 95,
+                "category": "languages",
+                "icon": "🎨",
+                "description": "زبان استایل‌دهی و چیدمان"
+            },
+            {
+                "id": "scss",
+                "skill": "SCSS",
+                "level": 85,
+                "category": "languages",
+                "icon": "💅",
+                "description": "پیش‌پردازنده‌ی CSS با متغیر و تودرتویی"
+            },
+            {
+                "id": "bootstrap",
+                "skill": "Bootstrap",
+                "level": 75,
+                "category": "languages",
+                "icon": "🧱",
+                "description": "فریم‌ورک CSS مبتنی بر کامپوننت"
+            },
+            {
+                "id": "tailwind",
+                "skill": "Tailwind CSS",
+                "level": 90,
+                "category": "languages",
+                "icon": "💨",
+                "description": "فریم‌ورک CSS با رویکرد utility-first"
+            },
+            {
+                "id": "react-query-rest",
+                "skill": "REST API",
+                "level": 85,
+                "category": "tools",
+                "icon": "🔌",
+                "description": "طراحی و یکپارچه‌سازی API روی HTTP"
+            },
+            {
+                "id": "axios",
+                "skill": "Axios",
+                "level": 80,
+                "category": "tools",
+                "icon": "📡",
+                "description": "کلاینت HTTP مبتنی بر Promise"
+            },
+            {
+                "id": "redux",
+                "skill": "Redux",
+                "level": 80,
+                "category": "tools",
+                "icon": "🔄",
+                "description": "مخزن وضعیت قابل پیش‌بینی"
+            },
+            {
+                "id": "shadcn",
+                "skill": "ShadCN UI",
+                "level": 92,
+                "category": "tools",
+                "icon": "✨",
+                "description": "مجموعه‌ی کامپوننت‌های ترکیب‌پذیر React"
+            },
+            {
+                "id": "chakra-ui",
+                "skill": "Chakra UI",
+                "level": 70,
+                "category": "tools",
+                "icon": "⚡",
+                "description": "کتابخانه‌ی ماژولار کامپوننت React"
+            },
+            {
+                "id": "material-ui",
+                "skill": "Material UI",
+                "level": 70,
+                "category": "tools",
+                "icon": "🔵",
+                "description": "کامپوننت‌های Material Design برای React"
+            },
+            {
+                "id": "framer-motion",
+                "skill": "Framer Motion",
+                "level": 88,
+                "category": "tools",
+                "icon": "💫",
+                "description": "انیمیشن اعلانی برای React"
+            },
+            {
+                "id": "gsap",
+                "skill": "GSAP",
+                "level": 75,
+                "category": "tools",
+                "icon": "🎬",
+                "description": "کتابخانه‌ی انیمیشن مبتنی بر تایم‌لاین"
+            },
+            {
+                "id": "lenis",
+                "skill": "Lenis",
+                "level": 65,
+                "category": "tools",
+                "icon": "🪄",
+                "description": "کتابخانه‌ی اسکرول نرم"
+            },
+            {
+                "id": "threejs",
+                "skill": "Three.js",
+                "level": 60,
+                "category": "tools",
+                "icon": "🧊",
+                "description": "کتابخانه‌ی رندر سه‌بعدی WebGL"
+            },
+            {
+                "id": "highcharts",
+                "skill": "Highcharts",
+                "level": 80,
+                "category": "tools",
+                "icon": "📊",
+                "description": "کتابخانه‌ی نمودار تعاملی"
+            },
+            {
+                "id": "graphql",
+                "skill": "GraphQL",
+                "level": 75,
+                "category": "tools",
+                "icon": "🚀",
+                "description": "زبان کوئری برای API"
+            },
+            {
+                "id": "next-intl",
+                "skill": "next-intl",
+                "level": 85,
+                "category": "tools",
+                "icon": "🗣️",
+                "description": "بین‌المللی‌سازی و مسیریابی برای Next.js"
+            },
+            {
+                "id": "weblate",
+                "skill": "Weblate",
+                "level": 65,
+                "category": "tools",
+                "icon": "🌍",
+                "description": "پلتفرم مدیریت ترجمه"
+            },
+            {
+                "id": "payload-cms",
+                "skill": "Payload CMS",
+                "level": 70,
+                "category": "tools",
+                "icon": "🗂️",
+                "description": "سیستم مدیریت محتوای هدلس مبتنی بر TypeScript"
+            },
+            {
+                "id": "gatsby",
+                "skill": "Gatsby",
+                "level": 65,
+                "category": "tools",
+                "icon": "🟣",
+                "description": "تولیدکننده‌ی سایت استاتیک برای React"
+            },
+            {
+                "id": "webpack",
+                "skill": "Webpack",
+                "level": 80,
+                "category": "tools",
+                "icon": "📦",
+                "description": "باندلر ماژول"
+            },
+            {
+                "id": "git",
+                "skill": "Git",
+                "level": 90,
+                "category": "tools",
+                "icon": "🌿",
+                "description": "کنترل نسخه‌ی توزیع‌شده"
+            },
+            {
+                "id": "docker",
+                "skill": "Docker",
+                "level": 70,
+                "category": "tools",
+                "icon": "🐳",
+                "description": "پلتفرم کانتینرسازی"
+            },
+            {
+                "id": "bitbucket-pipelines",
+                "skill": "Bitbucket Pipelines",
+                "level": 75,
+                "category": "tools",
+                "icon": "🔁",
+                "description": "پایپ‌لاین CI/CD"
+            },
+            {
+                "id": "cloudflare",
+                "skill": "Cloudflare",
+                "level": 70,
+                "category": "tools",
+                "icon": "☁️",
+                "description": "پلتفرم CDN، DNS و edge"
+            },
+            {
+                "id": "postman",
+                "skill": "Postman",
+                "level": 80,
+                "category": "tools",
+                "icon": "📮",
+                "description": "تست API و مدیریت کالکشن"
+            },
+            {
+                "id": "jest",
+                "skill": "Jest",
+                "level": 70,
+                "category": "tools",
+                "icon": "🃏",
+                "description": "فریم‌ورک تست جاوااسکریپت"
+            },
+            {
+                "id": "react-testing-library",
+                "skill": "React Testing Library",
+                "level": 70,
+                "category": "tools",
+                "icon": "🧪",
+                "description": "تست کامپوننت با رویکرد کاربرمحور"
+            },
+            {
+                "id": "storybook",
+                "skill": "Storybook",
+                "level": 70,
+                "category": "tools",
+                "icon": "📖",
+                "description": "توسعه‌ی ایزوله‌ی کامپوننت"
+            },
+            {
+                "id": "hubspot",
+                "skill": "HubSpot",
+                "level": 60,
+                "category": "tools",
+                "icon": "🧲",
+                "description": "پلتفرم CRM و بازاریابی"
+            },
+            {
+                "id": "figma",
+                "skill": "Figma",
+                "level": 85,
+                "category": "design",
+                "icon": "🖌️",
+                "description": "طراحی مشارکتی رابط کاربری"
+            },
+            {
+                "id": "adobe-xd",
+                "skill": "Adobe XD",
+                "level": 65,
+                "category": "design",
+                "icon": "🔶",
+                "description": "طراحی و پروتوتایپ UI/UX"
+            },
+            {
+                "id": "pixel-perfect-ui",
+                "skill": "رابط کاربری پیکسل به پیکسل",
+                "level": 95,
+                "category": "design",
+                "icon": "📐",
+                "description": "برگردان دقیق طراحی به کد"
+            },
+            {
+                "id": "responsive-design",
+                "skill": "طراحی واکنش‌گرا",
+                "level": 90,
+                "category": "design",
+                "icon": "📱",
+                "description": "چیدمان‌های سازگار با همه‌ی دستگاه‌ها"
+            },
+            {
+                "id": "ux-optimization",
+                "skill": "بهینه‌سازی UX",
+                "level": 88,
+                "category": "design",
+                "icon": "🎯",
+                "description": "بهبود جریان‌ها و عملکرد ادراک‌شده"
+            },
+            {
+                "id": "cross-team-collaboration",
+                "skill": "همکاری بین تیمی",
+                "level": 90,
+                "category": "design",
+                "icon": "🤝",
+                "description": "کار مشترک با طراحی، بک‌اند و محصول"
+            }
+        ],
+        "ui": {
+            "hint": "خودارزیابی. روی هر مهارت کلیک کنید تا معنی سطحش را ببینید.",
+            "scaleLabel": "مقیاس",
+            "bands": {
+                "core": {
+                    "label": "ابزار روزمره",
+                    "blurb": "بدون فکر سراغش می‌روم و در موردش تصمیم معماری گرفته‌ام."
+                },
+                "strong": {
+                    "label": "تسلط عملیاتی",
+                    "blurb": "با آن قابلیت واقعی تحویل داده‌ام و زیر فشار دیباگش کرده‌ام."
+                },
+                "working": {
+                    "label": "در حد کار",
+                    "blurb": "در یک کدبیس موجود راحتم؛ گاهی هنوز به مستندات سر می‌زنم."
+                },
+                "exploring": {
+                    "label": "در حال یادگیری",
+                    "blurb": "در یکی دو پروژه استفاده کرده‌ام؛ هنوز در حال عمق‌بخشیدن."
+                }
+            }
+        }
     },
     "projects": {
         "title": "پروژه‌ها",
         "featured": [
             {
-                "name": "Qaay.com",
-                "image": "/placeholder.svg?height=400&width=600",
-                "stack": ["Next.js 15", "TypeScript", "SSR/ISR", "Payload CMS", "Docker", "i18n"],
-                "description": "داشبورد جامع مالی کریپتو با ویژگی‌های مدیریت پورتفولیو، وام‌دهی، وام‌گیری، سواپ، واریز و برداشت. ساخته شده با Next.js 15، با استفاده از App Router، SSR/ISR و middleware مسیر برای تجربه کاربری سریع و امن. ~۴۵٪ کاهش رندرهای غیرضروری و ~۳۰٪ بهبود CLS.",
-                "link": "https://qaay.com"
+                "name": "VIGPT",
+                "image": "/vigpt.png?height=400&width=600",
+                "stack": [
+                    "Next.js",
+                    "TypeScript",
+                    "AI Gateway",
+                    "BullMQ",
+                    "Redis",
+                    "PostgreSQL",
+                    "MinIO",
+                    "React Native"
+                ],
+                "description": "پلتفرم هوش مصنوعی دوزبانه‌ای (فارسی/انگلیسی) که به‌صورت کامل در ویکارنو توسعه دادم؛ ترکیبی از چت مکالمه‌ای با تولید تصویر و ویدیو از مدل‌های متعدد (GPT، Kling، Seedream، Veo و موارد دیگر). شامل احراز هویت با شماره موبایل و OTP، صورتحساب اشتراکی با دفترکل append-only، استریمینگ قابل ازسرگیری، اجرای کد پایتون در مرورگر، و فراخوانی ابزار هوش مصنوعی با تأیید کاربر، در وب و موبایل.",
+                "link": "https://vigpt.ai"
+            },
+            {
+                "name": "VIRA Sign",
+                "image": "/virasign.png?height=400&width=600",
+                "stack": [
+                    "Next.js",
+                    "TypeScript",
+                    "Payload CMS",
+                    "PostgreSQL",
+                    "Tailwind",
+                    "React Hook Form"
+                ],
+                "description": "پلتفرم قرارداد دیجیتال و امضای الکترونیک که در ویکارنو روی آن کار کردم و توسعه دادم، برای سازمان‌هایی که به قراردادهای پرسنلی امن و بدون کاغذ نیاز دارند. شامل احراز هویت دو عاملی (تطبیق کد ملی، شماره تماس و تصویر ثبت‌احوال)، امضای دیجیتال با اثر انگشت یا دستی، سیستم اعتراض‌گذاری، و یکپارچه‌سازی با سیستم‌های حسابداری و منابع انسانی.",
+                "link": "https://virasign.com"
             },
             {
                 "name": "DrErfanOrchid.com",
-                "image": "/placeholder.svg?height=400&width=600",
-                "stack": ["Next.js", "SSR", "ShadCN", "i18n", "Caching Systems"],
-                "description": "پلتفرم تجارت الکترونیک گل‌فروشی با پشتیبانی چندزبانه، مدیریت چند انبار، و قابلیت چند موقعیتی که من طراحی و توسعه دادم.",
+                "image": "/erfan.png?height=400&width=600",
+                "stack": [
+                    "Next.js",
+                    "SSR",
+                    "ShadCN",
+                    "i18n",
+                    "Caching Systems"
+                ],
+                "description": "پلتفرم تجارت الکترونیک گل‌فروشی که برای ویکارنو طراحی و توسعه دادم، با پشتیبانی چندزبانه، مدیریت چند انبار، و قابلیت چند موقعیتی.",
                 "link": "https://drerfanorchid.com"
+            },
+            {
+                "name": "Qaay.com",
+                "image": "/placeholder.svg?height=400&width=600",
+                "stack": [
+                    "Next.js 15",
+                    "TypeScript",
+                    "SSR/ISR",
+                    "Payload CMS",
+                    "Docker",
+                    "i18n"
+                ],
+                "description": "داشبورد جامع مالی کریپتو با ویژگی‌های مدیریت پورتفولیو، وام‌دهی، وام‌گیری، سواپ، واریز و برداشت. توسعه داده شده با Next.js 15، با استفاده از App Router، SSR/ISR و middleware مسیر برای تجربه کاربری سریع و امن. ~۴۵٪ کاهش رندرهای غیرضروری و ~۳۰٪ بهبود CLS.",
+                "link": "https://qaay.com"
             }
         ]
     },

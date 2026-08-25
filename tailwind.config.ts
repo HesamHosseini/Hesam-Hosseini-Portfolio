@@ -54,6 +54,10 @@ module.exports = {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+        chart: {
+          accent: "hsl(var(--chart-accent))",
+          track: "hsl(var(--chart-track))",
+        },
       },
       borderRadius: {
         lg: "var(--radius)",

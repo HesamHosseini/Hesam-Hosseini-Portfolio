@@ -1,422 +1,202 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import { motion } from "framer-motion";
-import { useState } from "react";
-import { PolarAngleAxis, PolarGrid, PolarRadiusAxis, Radar, RadarChart, ResponsiveContainer, Tooltip } from "recharts";
+import { motion, useReducedMotion } from "framer-motion";
+import { useEffect, useMemo, useState } from "react";
 
-interface SkillData {
+type Lang = "en" | "fa";
+type CategoryKey = "languages" | "tools" | "design";
+type BandKey = "core" | "strong" | "working" | "exploring";
+
+interface Skill {
+    id: string;
     skill: string;
     level: number;
     category: string;
+    icon: string;
+    description: string;
 }
 
-interface TechnologyData {
-    name: string;
-    icon: string;
-    category: string;
-    description?: string;
+interface Band {
+    label: string;
+    blurb: string;
 }
 
 interface SkillsSectionProps {
     dict: {
         title: string;
-        categories: {
-            languages: string;
-            tools: string;
-            design: string;
+        categories: Record<CategoryKey, string>;
+        data: Skill[];
+        ui: {
+            hint: string;
+            scaleLabel: string;
+            bands: Record<BandKey, Band>;
         };
-        data: SkillData[];
-        technologies?: TechnologyData[];
     };
-    lang: string;
+    lang: Lang;
 }
 
-const technologies = [
-    // Programming Languages
-    { name: "JavaScript", icon: "JS", category: "languages", description: "Dynamic programming language" },
-    { name: "TypeScript", icon: "TS", category: "languages", description: "Typed JavaScript superset" },
-    { name: "HTML5", icon: "🌐", category: "languages", description: "Modern markup language" },
-    { name: "CSS3", icon: "🎨", category: "languages", description: "Advanced styling language" },
-    { name: "SASS", icon: "💅", category: "languages", description: "CSS preprocessor" },
+const CATEGORY_ORDER: CategoryKey[] = ["languages", "tools", "design"];
+const BAND_ORDER: BandKey[] = ["core", "strong", "working", "exploring"];
 
-    // Tools & Frameworks
-    { name: "React.js", icon: "⚛️", category: "tools", description: "Component-based UI library" },
-    { name: "Next.js", icon: "▲", category: "tools", description: "Full-stack React framework" },
-    { name: "Node.js", icon: "🟢", category: "tools", description: "JavaScript runtime" },
-    { name: "Redux", icon: "🔄", category: "tools", description: "State management library" },
-    { name: "GraphQL", icon: "🚀", category: "tools", description: "Query language for APIs" },
-    { name: "Git", icon: "🌿", category: "tools", description: "Distributed version control system" },
-    { name: "Docker", icon: "🐳", category: "tools", description: "Container platform" },
-    { name: "Bitbucket Pipelines", icon: "📦", category: "tools", description: "CI/CD platform" },
-    { name: "ShadCN UI", icon: "✨", category: "tools", description: "Modern UI components for React" },
-    { name: "Chakra UI", icon: "⚡", category: "tools", description: "Modular component library" },
-    { name: "Material UI", icon: "🔵", category: "tools", description: "React component library" },
-    { name: "Payload CMS", icon: "📦", category: "tools", description: "Headless CMS" },
-    { name: "Storybook", icon: "📖", category: "tools", description: "Component development tool" },
-    { name: "Weblate", icon: "🌍", category: "tools", description: "Translation platform" },
+/**
+ * Bar length carries the underlying rating; the band is what we actually
+ * assert. Deliberately no percentage is ever printed — "95%" invites
+ * "95% of what?", which has no honest answer.
+ */
+function bandFor(level: number): BandKey {
+    if (level >= 90) return "core";
+    if (level >= 80) return "strong";
+    if (level >= 70) return "working";
+    return "exploring";
+}
 
-    // Design Tools
-    { name: "Figma", icon: "🎨", category: "design", description: "Collaborative design tool" },
-    { name: "Adobe XD", icon: "🔶", category: "design", description: "User experience design software" },
-];
+const rowVariants = {
+    hidden: { opacity: 0, y: 8 },
+    // Stagger is capped so the last row of a long group is not still waiting
+    // once it is already on screen.
+    visible: (i: number) => ({
+        opacity: 1,
+        y: 0,
+        transition: { delay: Math.min(i, 8) * 0.04, duration: 0.35 },
+    }),
+};
 
 export function SkillsSection({ dict, lang }: SkillsSectionProps) {
-    const [selectedTech, setSelectedTech] = useState<TechnologyData | null>(null);
-    const [hoveredCategory, setHoveredCategory] = useState<string | null>(null);
+    const [selectedId, setSelectedId] = useState<string | null>(null);
+    const reduceMotion = useReducedMotion();
 
-    // Categories matching the dictionary structure
-    const extendedCategories = {
-        languages: dict.categories.languages || "Languages",
-        tools: dict.categories.tools || "Tools",
-        design: dict.categories.design || "Design",
-    };
-
-    const categories = Object.values(extendedCategories);
-
-    // Create chart data with proper rounding
-    const chartData = categories.map((categoryName) => {
-        const categoryKey = Object.keys(extendedCategories).find(
-            (key) => extendedCategories[key as keyof typeof extendedCategories] === categoryName
-        );
-
-        // Get skills from dict.data for existing categories, or calculate average from technologies
-        const skillsInCat = categoryKey && categoryKey in dict.categories ? dict.data.filter((s) => s.category === categoryKey) : [];
-
-        // If no skills in dict.data, calculate from technologies
-        if (skillsInCat.length === 0 && categoryKey) {
-            const techsInCat = technologies.filter((t) => t.category === categoryKey);
-            if (techsInCat.length > 0) {
-                // Assign default proficiency levels based on category
-                const defaultLevels: Record<string, number> = {
-                    languages: 90,
-                    tools: 85,
-                    design: 80,
-                };
-                return {
-                    category: categoryName,
-                    level: defaultLevels[categoryKey] || 75,
-                    fullMark: 100,
-                };
-            }
-        }
-
-        if (skillsInCat.length === 0) {
-            return {
-                category: categoryName,
-                level: 0,
-                fullMark: 100,
-            };
-        }
-
-        const totalLevel = skillsInCat.reduce((sum, s) => sum + s.level, 0);
-        const avgLevel = totalLevel / skillsInCat.length;
-
-        return {
-            category: categoryName,
-            level: Math.round(avgLevel),
-            fullMark: 100,
+    // Escape clears the selection, matching the click-again affordance.
+    useEffect(() => {
+        if (!selectedId) return;
+        const onKey = (e: KeyboardEvent) => {
+            if (e.key === "Escape") setSelectedId(null);
         };
-    });
+        window.addEventListener("keydown", onKey);
+        return () => window.removeEventListener("keydown", onKey);
+    }, [selectedId]);
 
-    const itemVariants = {
-        hidden: { opacity: 0, y: 20 },
-        visible: { opacity: 1, y: 0 },
-    };
+    const numberFormat = useMemo(() => new Intl.NumberFormat(lang === "fa" ? "fa-IR" : "en-US"), [lang]);
 
-    const handleTechClick = (tech: TechnologyData) => {
-        setSelectedTech(selectedTech?.name === tech.name ? null : tech);
-        const categoryName = extendedCategories[tech.category as keyof typeof extendedCategories];
-        setHoveredCategory(selectedTech?.name === tech.name ? null : categoryName);
-    };
-
-    const getTechCategoryName = (techCategory: string) => {
-        return extendedCategories[techCategory as keyof typeof extendedCategories];
-    };
-
-    // Custom radar component with highlighting
-    const CustomRadar = (props: any) => {
-        const { cx, cy, innerRadius, outerRadius, points } = props;
-
-        return (
-            <g>
-                {points.map((point: any, index: number) => {
-                    const isHighlighted = hoveredCategory === point.payload.category;
-                    const isOthersSelected = hoveredCategory && hoveredCategory !== point.payload.category;
-
-                    return (
-                        <g key={index}>
-                            <circle
-                                cx={point.x}
-                                cy={point.y}
-                                r={6}
-                                fill={
-                                    isHighlighted ? "hsl(var(--primary))" : isOthersSelected ? "hsl(var(--muted))" : "hsl(var(--primary))"
-                                }
-                                stroke="hsl(var(--background))"
-                                strokeWidth={2}
-                                opacity={isOthersSelected ? 0.3 : 1}
-                            />
-                            {isHighlighted && (
-                                <circle
-                                    cx={point.x}
-                                    cy={point.y}
-                                    r={10}
-                                    fill="none"
-                                    stroke="hsl(var(--primary))"
-                                    strokeWidth={2}
-                                    opacity={0.5}
-                                />
-                            )}
-                        </g>
-                    );
-                })}
-                <path
-                    d={`M${points.map((p: any) => `${p.x},${p.y}`).join("L")}Z`}
-                    fill="hsl(var(--primary))"
-                    fillOpacity={hoveredCategory ? 0.2 : 0.1}
-                    stroke="hsl(var(--primary))"
-                    strokeWidth={2}
-                    opacity={hoveredCategory ? 1 : 0.8}
-                />
-            </g>
-        );
-    };
+    // One source of truth: every row comes from dict.data, so a skill's
+    // category, name and bar can never disagree with each other.
+    const groups = useMemo(
+        () =>
+            CATEGORY_ORDER.map((key) => ({
+                key,
+                label: dict.categories[key],
+                skills: dict.data
+                    .filter((s) => s.category === key)
+                    .sort((a, b) => b.level - a.level || a.skill.localeCompare(b.skill, lang)),
+            })).filter((g) => g.skills.length > 0),
+        [dict.categories, dict.data, lang]
+    );
 
     return (
         <section id="skills" className="container py-16 md:py-24 lg:py-32">
-            <h2 className="text-3xl font-bold text-center mb-16 md:text-4xl lg:text-5xl">{dict.title}</h2>
+            <h2 className="text-3xl font-bold text-center mb-4 md:text-4xl lg:text-5xl">{dict.title}</h2>
 
-            <div className="grid gap-16 lg:grid-cols-2 items-start max-w-6xl mx-auto">
-                {/* Left Side - Technologies */}
-                <div className={cn("space-y-8", lang === "fa" ? "text-right" : "text-left")}>
-                    <div>
-                        <h3 className="text-xl font-medium text-muted-foreground mb-6">
-                            {lang === "en" ? "Technology I've worked & " : "تکنولوژی‌هایی که با آن‌ها "}
-                            <span className="text-primary/70">{lang === "en" ? "dabbled" : "کار کرده‌ام"}</span>
-                            {lang === "en" ? " with:" : ":"}
+            <p className="text-center text-sm text-muted-foreground mb-6">{dict.ui.hint}</p>
+
+            {/* Printed rubric. Without this the bands are just adjectives. */}
+            <ul className="flex flex-wrap justify-center gap-2 mb-12" aria-label={dict.ui.scaleLabel}>
+                {BAND_ORDER.map((band, i) => (
+                    <li
+                        key={band}
+                        className="flex items-center gap-2 rounded-full border border-border bg-muted/40 px-3 py-1 text-xs text-muted-foreground"
+                    >
+                        <span
+                            aria-hidden="true"
+                            className="h-1.5 w-6 rounded-full bg-chart-accent"
+                            style={{ opacity: 1 - i * 0.22 }}
+                        />
+                        {dict.ui.bands[band].label}
+                    </li>
+                ))}
+            </ul>
+
+            <div className="mx-auto max-w-6xl space-y-12">
+                {groups.map((group) => (
+                    <div key={group.key}>
+                        <h3 className="mb-5 flex items-baseline gap-3 text-start text-lg font-semibold">
+                            {group.label}
+                            <span className="text-sm font-normal text-muted-foreground">
+                                {numberFormat.format(group.skills.length)}
+                            </span>
                         </h3>
 
-                        {/* Technology Grid */}
-                        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6 relative">
-                            {technologies.map((tech, index) => {
-                                const isSelected = selectedTech?.name === tech.name;
-                                const isRelatedCategory =
-                                    selectedTech && getTechCategoryName(selectedTech.category) === getTechCategoryName(tech.category);
-                                const isOtherCategory =
-                                    selectedTech && getTechCategoryName(selectedTech.category) !== getTechCategoryName(tech.category);
+                        <div className="grid gap-x-10 gap-y-1 lg:grid-cols-2">
+                            {group.skills.map((skill, index) => {
+                                const band = bandFor(skill.level);
+                                const isSelected = selectedId === skill.id;
 
                                 return (
                                     <motion.div
-                                        key={tech.name}
-                                        className={cn(
-                                            "flex items-center gap-3 p-3 rounded-lg transition-all cursor-pointer group relative min-h-[60px]",
-                                            isSelected
-                                                ? "bg-primary/20 border-2 border-primary shadow-lg scale-105"
-                                                : isRelatedCategory
-                                                ? "bg-primary/10 border border-primary/30"
-                                                : isOtherCategory
-                                                ? "opacity-40 hover:opacity-60"
-                                                : "hover:bg-accent/50 hover:scale-105"
-                                        )}
-                                        initial="hidden"
+                                        key={skill.id}
+                                        custom={index}
+                                        variants={rowVariants}
+                                        initial={reduceMotion ? false : "hidden"}
                                         whileInView="visible"
-                                        viewport={{ once: true, amount: 0.3 }}
-                                        variants={itemVariants}
-                                        transition={{ delay: index * 0.05 }}
-                                        onClick={() => handleTechClick(tech)}
-                                        whileHover={{ scale: isOtherCategory ? 1 : 1.05 }}
-                                        whileTap={{ scale: 0.95 }}
-                                        style={{ zIndex: isSelected ? 100 : 1 }}
+                                        viewport={{ once: true, amount: 0.4 }}
                                     >
-                                        <div
+                                        <button
+                                            type="button"
+                                            aria-pressed={isSelected}
+                                            onClick={() => setSelectedId(isSelected ? null : skill.id)}
                                             className={cn(
-                                                "w-8 h-8 flex items-center justify-center text-lg transition-transform",
-                                                isSelected ? "scale-125" : "group-hover:scale-110"
+                                                "group grid w-full grid-cols-[1.5rem_minmax(0,1fr)] items-center gap-x-3 gap-y-1 rounded-md px-2 py-2 text-start transition-colors",
+                                                // The band column is a FIXED width, not `auto`: an auto column
+                                                // makes the track width depend on the label text, so two equal
+                                                // ratings would render as visibly different bar lengths.
+                                                "sm:grid-cols-[1.5rem_minmax(0,11.5rem)_minmax(3rem,1fr)_7.5rem]",
+                                                "hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+                                                isSelected && "bg-muted/60"
                                             )}
                                         >
-                                            {tech.icon}
-                                        </div>
-                                        <span
-                                            className={cn(
-                                                "text-sm font-medium transition-colors",
-                                                isSelected ? "text-primary font-semibold" : "text-foreground/80 group-hover:text-foreground"
-                                            )}
-                                        >
-                                            {tech.name}
-                                        </span>
+                                            <span aria-hidden="true" className="text-base leading-none">
+                                                {skill.icon}
+                                            </span>
 
-                                        {/* Tooltip */}
-                                        {isSelected && tech.description && (
-                                            <motion.div
-                                                initial={{ opacity: 0, y: 10 }}
-                                                animate={{ opacity: 1, y: 0 }}
-                                                className="absolute top-full left-1/2 transform -translate-x-1/2 mt-2 p-3 bg-card border border-primary/20 rounded-md shadow-lg z-50 text-xs text-muted-foreground max-w-56 min-w-48"
-                                                style={{
-                                                    boxShadow: "0 10px 25px rgba(0,0,0,0.1)",
-                                                }}
+                                            <span className="truncate text-sm font-medium text-foreground">
+                                                <bdi>{skill.skill}</bdi>
+                                            </span>
+
+                                            {/* Width, not transform: a scaleX(0) fill has zero visual area,
+                                                which makes viewport-triggered animation unreliable and leaves
+                                                bars stuck empty. Width also renders correctly before hydration
+                                                and flips to the right edge under dir="rtl" on its own. */}
+                                            <span
+                                                aria-hidden="true"
+                                                className="col-span-2 h-1.5 w-full overflow-hidden rounded-full bg-chart-track sm:col-span-1"
                                             >
-                                                <div className="absolute -top-1 left-1/2 transform -translate-x-1/2 w-2 h-2 bg-card border-l border-t border-primary/20 rotate-45"></div>
-                                                {tech.description}
-                                            </motion.div>
+                                                <span
+                                                    className="block h-full rounded-full bg-chart-accent"
+                                                    style={{ width: `${skill.level}%` }}
+                                                />
+                                            </span>
+
+                                            <span className="col-span-2 text-xs text-muted-foreground sm:col-span-1 sm:text-end">
+                                                {dict.ui.bands[band].label}
+                                            </span>
+                                        </button>
+
+                                        {isSelected && (
+                                            <motion.p
+                                                initial={reduceMotion ? false : { opacity: 0, height: 0 }}
+                                                animate={{ opacity: 1, height: "auto" }}
+                                                aria-live="polite"
+                                                className="overflow-hidden px-2 pb-3 text-start text-xs leading-relaxed text-muted-foreground"
+                                            >
+                                                {skill.description}
+                                                <span className="mt-1 block text-foreground/70">{dict.ui.bands[band].blurb}</span>
+                                            </motion.p>
                                         )}
                                     </motion.div>
                                 );
                             })}
                         </div>
-
-                        {/* Selected Technology Info */}
-                        {selectedTech && (
-                            <motion.div
-                                initial={{ opacity: 0, y: 20 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                className="mt-6 p-4 bg-primary/10 border border-primary/20 rounded-lg"
-                            >
-                                <div className="flex items-center gap-3 mb-2">
-                                    <span className="text-2xl">{selectedTech.icon}</span>
-                                    <h4 className="text-lg font-semibold text-primary">{selectedTech.name}</h4>
-                                </div>
-                                <p className="text-sm text-muted-foreground mb-2">{selectedTech.description}</p>
-                                <div className="flex items-center gap-2 text-xs">
-                                    <span className="text-muted-foreground">Category:</span>
-                                    <span className="px-2 py-1 bg-primary/20 text-primary rounded-full font-medium">
-                                        {getTechCategoryName(selectedTech.category)}
-                                    </span>
-                                </div>
-                            </motion.div>
-                        )}
                     </div>
-                </div>
-
-                {/* Right Side - Radar Chart */}
-                <div className={cn("space-y-6", lang === "fa" ? "text-right" : "text-left")}>
-                    <h3 className="text-xl font-medium">
-                        {lang === "en" ? "Main skill set " : "مهارت‌های اصلی "}
-                        <span className="text-2xl">🚀</span>
-                    </h3>
-
-                    <motion.div
-                        className="w-full h-[400px] lg:h-[450px] bg-card/30 rounded-lg p-6 relative"
-                        initial={{ opacity: 0, scale: 0.9 }}
-                        whileInView={{ opacity: 1, scale: 1 }}
-                        viewport={{ once: true, amount: 0.5 }}
-                        transition={{ duration: 0.8, ease: "easeOut" }}
-                    >
-                        <ResponsiveContainer width="100%" height="100%">
-                            <RadarChart
-                                cx="50%"
-                                cy="50%"
-                                outerRadius="70%"
-                                data={chartData}
-                                margin={{ top: 20, right: 30, bottom: 20, left: 30 }}
-                            >
-                                <PolarGrid stroke="hsl(var(--primary))" strokeOpacity={0.2} gridType="polygon" />
-                                <PolarAngleAxis
-                                    dataKey="category"
-                                    tick={{
-                                        fill: "hsl(var(--foreground))",
-                                        fontSize: 13,
-                                        fontWeight: 500,
-                                    }}
-                                />
-                                <PolarRadiusAxis
-                                    angle={90}
-                                    domain={[0, 100]}
-                                    tickFormatter={(value) => `${value}`}
-                                    stroke="hsl(var(--primary))"
-                                    strokeOpacity={0.3}
-                                    tick={{
-                                        fill: "hsl(var(--muted-foreground))",
-                                        fontSize: 10,
-                                    }}
-                                    axisLine={false}
-                                    tickCount={6}
-                                />
-                                <Radar
-                                    name="Proficiency"
-                                    dataKey="level"
-                                    stroke="hsl(var(--primary))"
-                                    fill="hsl(var(--primary))"
-                                    fillOpacity={hoveredCategory ? 0.2 : 0.1}
-                                    strokeWidth={2}
-                                    dot={(props) => {
-                                        const isHighlighted = hoveredCategory === props.payload.category;
-                                        const isOthersSelected = hoveredCategory && hoveredCategory !== props.payload.category;
-
-                                        return (
-                                            <g>
-                                                <circle
-                                                    cx={props.cx}
-                                                    cy={props.cy}
-                                                    r={isHighlighted ? 6 : 4}
-                                                    fill={
-                                                        isHighlighted
-                                                            ? "hsl(var(--primary))"
-                                                            : isOthersSelected
-                                                            ? "hsl(var(--muted))"
-                                                            : "hsl(var(--primary))"
-                                                    }
-                                                    stroke="hsl(var(--background))"
-                                                    strokeWidth={2}
-                                                    opacity={isOthersSelected ? 0.5 : 1}
-                                                />
-                                                {isHighlighted && (
-                                                    <circle
-                                                        cx={props.cx}
-                                                        cy={props.cy}
-                                                        r={12}
-                                                        fill="none"
-                                                        stroke="hsl(var(--primary))"
-                                                        strokeWidth={2}
-                                                        opacity={0.5}
-                                                    />
-                                                )}
-                                            </g>
-                                        );
-                                    }}
-                                />
-                                <Tooltip
-                                    contentStyle={{
-                                        backgroundColor: "hsl(var(--card))",
-                                        borderColor: "hsl(var(--primary))",
-                                        borderRadius: "0.5rem",
-                                        border: "1px solid hsl(var(--primary) / 0.2)",
-                                    }}
-                                    itemStyle={{ color: "hsl(var(--foreground))" }}
-                                    labelStyle={{ color: "hsl(var(--primary))", fontWeight: 600 }}
-                                    formatter={(value: any) => {
-                                        const numValue = typeof value === "number" ? value : parseFloat(value) || 0;
-                                        return [`${Math.round(numValue)}%`, "Proficiency"];
-                                    }}
-                                />
-                            </RadarChart>
-                        </ResponsiveContainer>
-
-                        {/* Chart Instructions */}
-                        {!selectedTech && (
-                            <div className="absolute bottom-4 left-6 text-xs text-muted-foreground">
-                                💡{" "}
-                                {lang === "en"
-                                    ? "Click on technologies to highlight categories"
-                                    : "برای برجسته کردن دسته‌ها روی تکنولوژی‌ها کلیک کنید"}
-                            </div>
-                        )}
-
-                        {/* Category Highlight Info */}
-                        {hoveredCategory && (
-                            <motion.div
-                                initial={{ opacity: 0, x: 20 }}
-                                animate={{ opacity: 1, x: 0 }}
-                                className="absolute top-4 right-6 bg-primary/10 border border-primary/20 rounded-lg p-3"
-                            >
-                                <div className="text-sm font-medium text-primary">{hoveredCategory}</div>
-                                <div className="text-xs text-muted-foreground mt-1">
-                                    {chartData.find((d) => d.category === hoveredCategory)?.level}% proficiency
-                                </div>
-                            </motion.div>
-                        )}
-                    </motion.div>
-                </div>
+                ))}
             </div>
         </section>
     );

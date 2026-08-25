@@ -134,7 +134,7 @@ Translation files are located in `app/[lang]/dictionaries/`.
 
 - **4+ years** of professional frontend development experience
 - Building **crypto finance dashboards** at Qaay (Toronto, Remote)
-- **Financial applications** at Vikarno with Next.js 15
+- Sole developer of **[VIGPT](https://vigpt.ai)**, a bilingual AI chat + generative media platform, at Vikarno
 - Experience with **100,000+ users** products
 - Teaching **300+ students** at Maktab Sharif
 
