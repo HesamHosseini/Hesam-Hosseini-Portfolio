@@ -5,7 +5,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { useEffect, useMemo, useState } from "react";
 
 type Lang = "en" | "fa";
-type CategoryKey = "languages" | "tools" | "design";
+type CategoryKey = "ai" | "languages" | "tools" | "design";
 type BandKey = "core" | "strong" | "working" | "exploring";
 
 interface Skill {
@@ -36,7 +36,7 @@ interface SkillsSectionProps {
     lang: Lang;
 }
 
-const CATEGORY_ORDER: CategoryKey[] = ["languages", "tools", "design"];
+const CATEGORY_ORDER: CategoryKey[] = ["ai", "languages", "tools", "design"];
 const BAND_ORDER: BandKey[] = ["core", "strong", "working", "exploring"];
 
 /**

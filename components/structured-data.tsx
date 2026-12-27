@@ -35,6 +35,9 @@ export function StructuredData({ lang, dict }: StructuredDataProps) {
             "TypeScript",
             "JavaScript",
             "Frontend Development",
+            "AI Products",
+            "AI Agents and Tool Calling",
+            "Workflow Automation",
             "Web Development",
             "User Interface Design",
             "Tailwind CSS",
@@ -48,8 +51,8 @@ export function StructuredData({ lang, dict }: StructuredDataProps) {
         },
         hasOccupation: {
             "@type": "Occupation",
-            name: "Senior Frontend Developer",
-            description: "Specializing in React, Next.js, and modern web technologies",
+            name: "Senior Frontend / Product Engineer — AI Products & Automation",
+            description: "Building AI products and automations end-to-end with React, Next.js and TypeScript",
             skills: [
                 "React Development",
                 "Next.js Development",
@@ -57,6 +60,9 @@ export function StructuredData({ lang, dict }: StructuredDataProps) {
                 "Frontend Architecture",
                 "Performance Optimization",
                 "UI/UX Implementation",
+                "AI Agent Tool Calling",
+                "LLM API Integration",
+                "Workflow Automation",
             ],
         },
     };
