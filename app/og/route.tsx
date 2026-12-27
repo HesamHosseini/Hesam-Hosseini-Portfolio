@@ -6,7 +6,7 @@ export const runtime = "edge";
 export async function GET(request: NextRequest) {
     const { searchParams } = new URL(request.url);
     const title = searchParams.get("title") || "Hesam Hosseini";
-    const subtitle = searchParams.get("subtitle") || "Senior Frontend Developer";
+    const subtitle = searchParams.get("subtitle") || "Senior Frontend / Product Engineer — AI Products & Automation";
     const lang = searchParams.get("lang") || "en";
 
     return new ImageResponse(
