@@ -38,6 +38,9 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: Lan
             ? [
                   "Hesam Hosseini",
                   "Senior Frontend Developer",
+                  "Product Engineer",
+                  "AI Products Developer",
+                  "AI Automation Engineer",
                   "React Developer",
                   "Next.js Developer",
                   "TypeScript Developer",
@@ -65,6 +68,9 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: Lan
             : [
                   "حسام حسینی",
                   "توسعه‌دهنده ارشد فرانت‌اند",
+                  "مهندس محصول",
+                  "توسعه‌دهنده محصولات هوش مصنوعی",
+                  "اتوماسیون هوش مصنوعی",
                   "توسعه‌دهنده React",
                   "توسعه‌دهنده Next.js",
                   "توسعه‌دهنده TypeScript",
@@ -166,8 +172,8 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: Lan
         generator: "Next.js",
         abstract:
             lang === "en"
-                ? "I am a Senior Frontend Developer specializing in React, Next.js, and TypeScript. I build scalable, performant web applications with modern technologies."
-                : "من یک توسعه‌دهنده ارشد فرانت‌اند متخصص در React، Next.js و TypeScript هستم. من برنامه‌های وب مقیاس‌پذیر و با عملکرد بالا با تکنولوژی‌های مدرن می‌سازم.",
+                ? "I am a Senior Frontend / Product Engineer building AI products and automations end-to-end with React, Next.js, and TypeScript."
+                : "من مهندس ارشد فرانت‌اند و محصول هستم و محصولات هوش مصنوعی و اتوماسیون را با React، Next.js و TypeScript از صفر تا صد می‌سازم.",
         manifest: "/manifest.json", // Create this later
         other: {
             "apple-mobile-web-app-capable": "yes",
