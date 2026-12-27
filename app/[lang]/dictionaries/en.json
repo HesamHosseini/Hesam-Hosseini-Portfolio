@@ -10,16 +10,17 @@
     },
     "hero": {
         "name": "Hesam Hosseini",
-        "title": "Senior Frontend Developer",
-        "tagline": "Specialist in building high-performance, scalable web applications using Next.js, TypeScript, and Tailwind CSS. Focused on creating responsive, user-friendly interfaces with modern development practices.",
+        "title": "Senior Frontend / Product Engineer — AI Products & Automation",
+        "tagline": "I build AI products and automations end to end — multi-model chat, agents and background workers — on a React, Next.js and TypeScript craft.",
         "location": "Tehran, Iran",
         "ctaResume": "Download Resume",
         "ctaProjects": "Explore Projects"
     },
     "about": {
         "title": "About Me",
-        "content": "I am a Senior Frontend Developer with over 4 years of professional experience building modern, scalable, and high-performance web applications. I specialize in React, Next.js (App Router), TypeScript, and Tailwind CSS, with a strong focus on pixel-perfect UI implementation, cross-team collaboration, and UX optimization. I work full-time at Vikarno while also developing crypto finance platforms at Qaay and handling freelance projects. I'm deeply passionate about delivering fast, accessible, and multilingual web apps, and I'm known for:",
+        "content": "I'm a Senior Frontend / Product Engineer with over 4 years of professional experience, and I lead frontend at Vikarno, where I architected and built VIGPT end to end — a bilingual AI platform with multi-model chat, image and video generation, usage-based billing and approval-gated AI tool calling. At Qaay I build crypto-finance products, and on my own I ship AI products and automations: ViLanding, an AI landing-page studio; a Telegram/PWA personal assistant; plan packs for AI coding agents; and a Telegram sales bot that matches card-to-card payments against bank SMS automatically. Underneath it all is frontend craft — pixel-perfect UI, performance, accessibility and Persian/English RTL products. I'm known for:",
         "bullets": [
+            "AI products & automation, from agents to background workers",
             "High-speed delivery and clean code",
             "Deep integration of design into development",
             "Precise execution of UI/UX",
@@ -39,7 +40,7 @@
             {
                 "company": "Vikarno",
                 "location": "Tehran, Iran",
-                "title": "Senior Frontend Developer",
+                "title": "Senior Frontend / Product Engineer",
                 "duration": "March 2025 - Present",
                 "description": "Frontend Tech Lead on multiple products at Vikarno spanning AI, SaaS, and e-commerce. Led VIGPT (vigpt.ai), a bilingual (Persian/English) AI platform combining conversational chat with multi-model image and video generation — GPT, Kling, Seedream, Flux Kontext, Veo, and more — behind a unified AI gateway; architected and developed it end-to-end across a Next.js monorepo spanning the web app, a BullMQ/Redis worker, and a mobile app (Expo + React Native). Implemented phone/OTP authentication and a subscription billing system with an append-only ledger for usage-based billing, and engineered resumable streaming, in-browser Python code execution, and approval-gated AI tool calling for agentic workflows. Also developed VIRA Sign (virasign.com), a digital contract and e-signature platform with two-factor identity verification and HR/accounting system integrations, and DrErfanOrchid.com, a multilingual flower-shop e-commerce platform with multi-warehouse and multi-location management. Delivered full Persian RTL localization and a custom ShadCN-based design system across web and mobile, and applied advanced rendering and caching strategies that cut key route load times by up to 1.5 seconds across critical routes."
             },
@@ -62,7 +63,7 @@
                 "location": "Isfahan, Iran",
                 "title": "Frontend Developer",
                 "duration": "November 2022 - June 2024",
-                "description": "Refactored and analyzed code, improving readability and maintainability, leading to easier future updates and modifications, saving over 150 hours. Developed and maintained a custom UI kit using SCSS, increasing the reusability of components and reducing customization time by around 120 hours. Delivered a project with Next.js 13, focusing on modern web development practices and performance optimization, reducing page load times by over 2 seconds. Contributed to products that are currently used by over 100,000 users, significantly impacting user engagement and satisfaction. Optimized application performance, resulting in over 5 hours faster load time and a notable increase in user engagement."
+                "description": "Refactored and analyzed code, improving readability and maintainability, leading to easier future updates and modifications, saving over 150 hours. Developed and maintained a custom UI kit using SCSS, increasing the reusability of components and reducing customization time by around 120 hours. Delivered a project with Next.js 13, focusing on modern web development practices and performance optimization, reducing page load times by over 2 seconds. Contributed to products that are currently used by over 100,000 users, significantly impacting user engagement and satisfaction. Optimized application performance, resulting in noticeably faster load times and a notable increase in user engagement."
             },
             {
                 "company": "Maktab Sharif",
@@ -87,6 +88,7 @@
     "skills": {
         "title": "Skills",
         "categories": {
+            "ai": "AI & Automation",
             "languages": "Languages & Frameworks",
             "tools": "Tools & Technologies",
             "design": "Design & Collaboration"
@@ -127,7 +129,7 @@
             {
                 "id": "nodejs",
                 "skill": "Node.js",
-                "level": 70,
+                "level": 80,
                 "category": "languages",
                 "icon": "🟢",
                 "description": "JavaScript runtime outside the browser"
@@ -287,7 +289,7 @@
             {
                 "id": "payload-cms",
                 "skill": "Payload CMS",
-                "level": 70,
+                "level": 80,
                 "category": "tools",
                 "icon": "🗂️",
                 "description": "TypeScript-first headless CMS"
@@ -319,7 +321,7 @@
             {
                 "id": "docker",
                 "skill": "Docker",
-                "level": 70,
+                "level": 75,
                 "category": "tools",
                 "icon": "🐳",
                 "description": "Containerization platform"
@@ -427,6 +429,62 @@
                 "category": "design",
                 "icon": "🤝",
                 "description": "Working across design, backend and product"
+            },
+            {
+                "id": "ai-agents",
+                "skill": "AI Agents & Tool Calling",
+                "level": 88,
+                "category": "ai",
+                "icon": "🤖",
+                "description": "Agentic workflows with approval-gated tool use"
+            },
+            {
+                "id": "llm-apis",
+                "skill": "LLM APIs & AI Gateways",
+                "level": 88,
+                "category": "ai",
+                "icon": "🧠",
+                "description": "Multi-model chat, image and video generation"
+            },
+            {
+                "id": "streaming-ux",
+                "skill": "Streaming UX",
+                "level": 85,
+                "category": "ai",
+                "icon": "🌊",
+                "description": "Resumable token streaming and live generation UI"
+            },
+            {
+                "id": "workflow-automation",
+                "skill": "Workflow Automation",
+                "level": 85,
+                "category": "ai",
+                "icon": "⚙️",
+                "description": "Bots and automations that run themselves"
+            },
+            {
+                "id": "bullmq",
+                "skill": "BullMQ",
+                "level": 80,
+                "category": "tools",
+                "icon": "🐂",
+                "description": "Redis-backed job queues and workers"
+            },
+            {
+                "id": "redis",
+                "skill": "Redis",
+                "level": 75,
+                "category": "tools",
+                "icon": "🔴",
+                "description": "In-memory store for queues and caching"
+            },
+            {
+                "id": "postgresql",
+                "skill": "PostgreSQL",
+                "level": 75,
+                "category": "tools",
+                "icon": "🐘",
+                "description": "Relational database for production apps"
             }
         ],
         "ui": {
@@ -472,6 +530,21 @@
                 "link": "https://vigpt.ai"
             },
             {
+                "name": "ViLanding",
+                "image": "/vilanding.png?height=400&width=600",
+                "stack": [
+                    "Next.js 16",
+                    "React 19",
+                    "TypeScript",
+                    "Puck",
+                    "Drizzle",
+                    "PostgreSQL",
+                    "AI Agents"
+                ],
+                "description": "An AI landing-page studio I built: describe a product, get a themed draft, edit it in a Puck visual editor and publish at your own URL. Multi-tenant, with phone-OTP auth, OpenAI-compatible model providers with fallback chains, and a streaming tool-calling editor agent.",
+                "link": "https://vilanding.ir"
+            },
+            {
                 "name": "VIRA Sign",
                 "image": "/virasign.png?height=400&width=600",
                 "stack": [
@@ -500,7 +573,7 @@
             },
             {
                 "name": "Qaay.com",
-                "image": "/placeholder.svg?height=400&width=600",
+                "image": "/qaay.png?height=400&width=600",
                 "stack": [
                     "Next.js 15",
                     "TypeScript",
