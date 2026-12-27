@@ -18,7 +18,7 @@
     },
     "about": {
         "title": "About Me",
-        "content": "I'm a Senior Frontend / Product Engineer with over 4 years of professional experience, and I lead frontend at Vikarno, where I architected and built VIGPT end to end — a bilingual AI platform with multi-model chat, image and video generation, usage-based billing and approval-gated AI tool calling. At Qaay I build crypto-finance products, and on my own I ship AI products and automations: ViLanding, an AI landing-page studio; a Telegram/PWA personal assistant; plan packs for AI coding agents; and a Telegram sales bot that matches card-to-card payments against bank SMS automatically. Underneath it all is frontend craft — pixel-perfect UI, performance, accessibility and Persian/English RTL products. I'm known for:",
+        "content": "I'm a Senior Frontend / Product Engineer with over 6 years of professional experience, and I lead frontend at Vikarno, where I architected and built VIGPT end to end — a bilingual AI platform with multi-model chat, image and video generation, usage-based billing and approval-gated AI tool calling. At Qaay I build crypto-finance products, and on my own I ship AI products and automations: ViLanding, an AI landing-page studio; a Telegram/PWA personal assistant; plan packs for AI coding agents; and a Telegram sales bot that matches card-to-card payments against bank SMS automatically. Underneath it all is frontend craft — pixel-perfect UI, performance, accessibility and Persian/English RTL products. I'm known for:",
         "bullets": [
             "AI products & automation, from agents to background workers",
             "High-speed delivery and clean code",
