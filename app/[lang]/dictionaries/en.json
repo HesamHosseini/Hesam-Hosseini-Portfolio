@@ -71,6 +71,13 @@
                 "title": "Teaching Assistant",
                 "duration": "August 2022 - July 2025",
                 "description": "Taught HTML and CSS for building and styling web pages, and JavaScript (ES6, ES7) fundamentals and advanced features to over 300 students. Instructed students on TypeScript fundamentals, enabling robust, type-safe code development, resulting in a 30% improvement in student project stability. Guided students through React.js, including hooks, routing, custom hooks, HOC, and state management. Educated on version control with Git and GitHub, including branching, merging, and pull requests, increasing student collaboration efficiency by 30%. Tutored students in testing and debugging web applications using Jest and React Testing Library, improving test coverage by 40%."
+            },
+            {
+                "company": "Freelance & Teaching",
+                "location": "Tehran, Iran",
+                "title": "Frontend Developer & Instructor",
+                "duration": "2020 - 2022",
+                "description": "Started out teaching frontend development and taking on freelance projects: building websites and user interfaces for clients while teaching HTML, CSS, JavaScript and React to new developers."
             }
         ]
     },
