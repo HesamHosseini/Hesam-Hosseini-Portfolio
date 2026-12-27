@@ -132,7 +132,7 @@ Translation files are located in `app/[lang]/dictionaries/`.
 
 ## 🎯 Key Highlights
 
-- **4+ years** of professional frontend development experience
+- **6+ years** of professional frontend development experience
 - Building **crypto finance dashboards** at Qaay (Toronto, Remote)
 - Sole developer of **[VIGPT](https://vigpt.ai)**, a bilingual AI chat + generative media platform, at Vikarno
 - Experience with **100,000+ users** products
